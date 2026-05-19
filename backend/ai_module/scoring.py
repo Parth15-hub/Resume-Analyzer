@@ -25,9 +25,9 @@ def compute_overall_score(
 
     # --- Weights (tunable) ---
     # Skill match is main signal, ATS is second, weighted match adds nuance
-    W_SKILL = 0.45
-    W_WEIGHTED = 0.30
-    W_ATS = 0.25
+    W_SKILL = 0.55
+    W_WEIGHTED = 0.35
+    W_ATS = 0.10
 
     overall = (W_SKILL * skill_match) + (W_WEIGHTED * weighted) + (W_ATS * ats)
     overall = int(round(clamp(overall, 0, 100)))

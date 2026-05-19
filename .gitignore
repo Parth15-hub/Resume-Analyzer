@@ -30,3 +30,10 @@ yarn-error.log*
 
 # Vite
 .vite
+node_modules/
+venv/
+__pycache__/
+*.pyc
+backend/uploads/
+*.zip
+Resume-Analyzer Start.txt

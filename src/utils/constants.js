@@ -1,14 +1,11 @@
 // Job roles configuration
 export const JOB_ROLES = [
   { value: '', label: 'Select a role (optional)' },
-  { value: 'software', label: 'Software Engineer' },
-  { value: 'data', label: 'Data Scientist' },
-  { value: 'product', label: 'Product Manager' },
-  { value: 'designer', label: 'UX/UI Designer' },
-  { value: 'marketing', label: 'Marketing Manager' },
-  { value: 'sales', label: 'Sales Representative' },
-  { value: 'finance', label: 'Financial Analyst' },
-  { value: 'hr', label: 'HR Specialist' },
+  { value: 'software_engineer', label: 'Software Engineer' },
+  { value: 'frontend_developer', label: 'Frontend Developer' },
+  { value: 'backend_developer', label: 'Backend Developer' },
+  { value: 'data_scientist', label: 'Data Scientist' },
+  { value: 'mern_stack_developer', label: 'MERN Stack Developer' },
 ];
 
 // Role-specific insights
@@ -137,14 +134,12 @@ export const GENERAL_INSIGHTS = [
 
 // File validation
 export const FILE_VALIDATION = {
-  maxSizeBytes: 5 * 1024 * 1024, // 5MB
+  maxSizeBytes: 5 * 1024 * 1024,
   maxSizeMB: 5,
   acceptedTypes: [
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    'application/pdf'
   ],
-  acceptedExtensions: ['.pdf', '.doc', '.docx']
+  acceptedExtensions: ['.pdf']
 };
 
 // API endpoints (adjust for your backend)

@@ -69,7 +69,13 @@ def parse_resume():
 
     # 5️⃣ Job role
     job_role = (request.form.get("job_role") or "software_engineer").strip()
-    role_info = JOB_ROLES.get(job_role, JOB_ROLES["software_engineer"])
+    print("Selected Job Role from frontend:", job_role)
+    if job_role not in JOB_ROLES:
+        return jsonify({
+            "error": f"Invalid job role: {job_role}",
+            "available_roles": list(JOB_ROLES.keys())
+        }), 400
+    role_info = JOB_ROLES[job_role]
     required = role_info["required_skills"]
 
     # 6️⃣ Basic match
