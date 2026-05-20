@@ -1,6 +1,6 @@
 # backend/app.py
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify  # type: ignore[import]
 from flask_cors import CORS
 from pathlib import Path
 from PyPDF2 import PdfReader
@@ -17,7 +17,7 @@ from ai_module.scoring import compute_overall_score  # ✅ Day 11
 app = Flask(__name__)
 CORS(app)
 
-UPLOAD_DIR = Path("backend/uploads")
+UPLOAD_DIR = Path(__file__).parent / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -205,7 +205,7 @@ def match_jd():
 
         "ats_score": ats.get("ats_score", 0),
 
-        # ✅ Unified scoring
+        # Unified scoring
         "overall_score": final_score["overall_score"],
         "score_breakdown": final_score["score_breakdown"],
         "confidence": final_score["confidence"],
@@ -219,4 +219,4 @@ def match_jd():
 # Run
 # ---------------------------------------------------------
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)

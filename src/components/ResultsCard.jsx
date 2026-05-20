@@ -116,9 +116,13 @@ const ResultsCard = ({
     // Overall score (what big score should show)
     // Prefer weighted_score if exists; else match percentage; else JD match if that exists
     const overallScore =
-      typeof weightedScoreVal === "number" && weightedScoreVal > 0
+      typeof results.overall_score === "number"
+        ? Math.round(results.overall_score)
+        : typeof results.overallScore === "number"
+        ? Math.round(results.overallScore)
+        : typeof weightedScoreVal === "number"
         ? Math.round(weightedScoreVal)
-        : typeof matchPct === "number" && matchPct > 0
+        : typeof matchPct === "number"
         ? Math.round(matchPct)
         : typeof jdMatchPercentage === "number"
         ? Math.round(jdMatchPercentage)
